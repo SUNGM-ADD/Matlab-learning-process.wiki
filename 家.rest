@@ -13,4 +13,13 @@ Although there is a great possibility that all I produce is academic junk, hahah
       %ooops，i found that the object of the assignment will be displayed without semi-column 
 2-M files
   It's like an executable C file, instead of you repeating the commands into it, and it's also quite script-like.
-  
+  它有：display(‘’) ，“For” and “If”   “If … end”; “If … elseif … else … end”
+   plot” can be used to plot a graph作图的时候还有很多技巧，一页显示多个
+                                                             subplot(321),plot(t,y1);%三行两列，一共六个图，放在第一个。
+         t=0:0.01:1;
+         y=sin(2*pi*t);
+         plot(t,y); % will plot y against t,
+         xlabel('t');
+         ylabel('y(t)');
+         title('A sinewave');
+  还有函数调用
