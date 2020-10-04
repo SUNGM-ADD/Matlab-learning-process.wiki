@@ -7,6 +7,9 @@ Although there is a great possibility that all I produce is academic junk, hahah
        A=[1 2 3 4;5 6 7 8]       % here semi-column ends a row and starts a new row.
   A matrix with all entries being zeros or ones can be generated using commands: 
        A = zeros(2,3)   B = ones(2,3)     %but no twos or threes more.
+  matrix arithmetic：
+      点积dot(a,b);叉积cross(a,b);卷积conv(a,b);    %CSDN上面有详述，时常复习
+      x=a\b;x=a/b;转置A’即X=A'；求逆inv(A);`B逻辑取反；
  a vector
       u=1:10, % generate a row vector. u = [ 1 2 3 4 5 6 7 8 9 10 ]
       u=0.01:0.01:0.09      %u = Columns 1 through 9 0.0100 0.0200 0.0300 0.0400 0.0500 0.0600 0.0700 0.0800 0.0900
@@ -22,5 +25,10 @@ Although there is a great possibility that all I produce is academic junk, hahah
          xlabel('t');
          ylabel('y(t)');
          title('A sinewave');
-  还有快捷注释ctrl+R取消是ctrl+T函数调用.
+3-scattered tips
+  还有快捷注释ctrl+R取消是ctrl+T.
+  函数声明和调用.
+       function[y1,y2,y3.....yn]=myfun(x1,x2,x3.....xn)    %声明一个叫myfun的函数，输入x,输出y。
   y=inv(A); x=y*b      %这种看似多写了一步，实际上准确性和速度都有所提升。otherwise it's much slower than A\B
+  disp(['sum=',num2str(sum)])   % that's how to output the string and number.
+  rem(a,b)就是a%b;num2str(num)is translate num into a string as an output.
