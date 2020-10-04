@@ -1,5 +1,16 @@
 
 2020/10/4
-I'm typing this here when it's still gray outside the window because it's drizzling. I'm creating a different repository here to write these in order to make a record for learning and have an online note.
-Although there is a great possibility that all I produce is academic junk, hahaha. Anyway, Let's start our first review of the Matlab.
-1-
+I'm typing this here when it's still gray outside the window because it's drizzling. I'm creating a different repository here to write these to make a record for learning and have an online note. I mainly use MATLAB/Simulink for simulating dynamic systems based on the differential equation model, transfer function model Bala Bala. Also, non-linear systems.
+Although there is a great possibility that all I produce is academic junk, hahaha. Anyway, Let's start our first review of the Matlab. 
+
+1-generate a matrix, such as:
+       A=[1 2 3 4;5 6 7 8]       % here semi-column ends a row and starts a new row.
+  A matrix with all entries being zeros or ones can be generated using commands: 
+       A = zeros(2,3)   B = ones(2,3)     %but no twos or threes more.
+ a vector
+      u=1:10, % generate a row vector. u = [ 1 2 3 4 5 6 7 8 9 10 ]
+      u=0.01:0.01:0.09      %u = Columns 1 through 9 0.0100 0.0200 0.0300 0.0400 0.0500 0.0600 0.0700 0.0800 0.0900
+      %ooops，i found that the object of the assignment will be displayed without semi-column 
+2-M files
+  It's like an executable C file, instead of you repeating the commands into it, and it's also quite script-like.
+  
