@@ -1,0 +1,5 @@
+
+2020/10/4
+I'm typing this here when it's still gray outside the window because it's drizzling. I'm creating a different repository here to write these in order to make a record for learning and have an online note.
+Although there is a great possibility that all I produce is academic junk, hahaha. Anyway, Let's start our first review of the Matlab.
+1-
