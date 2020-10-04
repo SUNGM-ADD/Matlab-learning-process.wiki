@@ -22,4 +22,4 @@ Although there is a great possibility that all I produce is academic junk, hahah
          xlabel('t');
          ylabel('y(t)');
          title('A sinewave');
-  还有函数调用
+  还有快捷注释ctrl+R取消是ctrl+T函数调用
