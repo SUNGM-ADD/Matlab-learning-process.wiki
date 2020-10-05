@@ -32,3 +32,4 @@ Although there is a great possibility that all I produce is academic junk, hahah
   y=inv(A); x=y*b      %这种看似多写了一步，实际上准确性和速度都有所提升。otherwise it's much slower than A\B
   disp(['sum=',num2str(sum)])   % that's how to output the string and number.
   rem(a,b)就是a%b;num2str(num)is translate num into a string as an output.
+  exp(1)表示e,exp(x)表示e的x次方。
