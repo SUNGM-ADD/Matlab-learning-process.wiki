@@ -1,0 +1,1 @@
+SIMULINK is a graphical simulation tool for dynamic system simulation. we use the junction of Matlab to simulate a dynamic system. We can use differential equations, transfer functions, and state-space models. But we don't request the two last cause some of the mates don't have the background of these two methods.
