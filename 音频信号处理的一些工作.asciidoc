@@ -7,6 +7,8 @@
 7. For fun if time allows, you can try to add effects to the voice signal and playback to see how they might be used for broadcast or musical enhancement. Typical effects are an echo, reverb, and digital delay.
 
 
+我的声音进行fft后https://github.com/SUNGM-ADD/image/blob/main/FFT.png?raw=true
+
 
 
 
