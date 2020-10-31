@@ -1,0 +1,26 @@
+1.Record a short period of your own voice. To help identify you, please record a resonant sound such as “ahhhhh”, then record a fricative 
+sound such as “sssssss”. Use the MATLAB help files to research how to 
+record the sound and read into a file suitable for processing using 
+MATLAB.
+2. Take an FFT (Fast Fourier Transform) for both sounds and we will 
+discuss the outcomes.
+3. Take an autocorrelation of the resonant sound and try to assess your 
+fundamental/pitch frequency.
+4. For those who are willing, please form a group excel chart and plot 
+results for whole group.
+5. Try recording various other sounds and see if you can identify the 
+person responsible for the sound using information from the group 
+table. Voice recognition will be increasingly used for your personal 
+security in future!
+6. If time permits, you can try filtering your speech signal with low-pass, 
+high-pass and band-pass filters and investigate the effects on the 
+waveforms and their characteristics.
+7. For fun if time allows, you can try to add effects to the voice signal and 
+playback to see how they might be used for broadcast or musical 
+enhancement. Typical effects are echo, reverb, and digital delay.
+
+
+
+
+
+
