@@ -8,6 +8,75 @@
 
 
 我的声音进行fft后https://github.com/SUNGM-ADD/image/blob/main/FFT.png?raw=true
+/*
+clear;
+clc;
+[y,fs]=audioread('E:\test\female speech.wav'); % FsRead the data from the file, and return the sample data y and the sampling rate Fs of the data
+info=audioinfo('E:\test\female speech.wav'); %Get the format, number of bits, frequency, etc. of the sound, in the structure
+T=1/fs;%sampling time
+t=(0:length(y)-1)*T;%time
+f=(0:length(y)-1)*fs/length(y);
+figure(1);
+yz=y(:,1);%Single left channel
+subplot(3,2,1); plot(t,yz); title('Ah ah ah sound original time domain'); xlabel('time'); ylabel('amplitude');%Time domain curve of input signal
+n=length(yz);%Number of points to transform
+y1=fft(yz,n); %Fourier transform of n points to frequency domain
+F=fs/length(yz);%Spectral resolution
+subplot(3,2,3);plot(f,abs(y1));title('spectrogram');xlabel('F(Hz)');ylabel('H(jw)');%Left channel spectrogram
+%autocorralation
+[c,i]=xcorr(yz,yz);
+subplot(3,2,5);plot(i,c);title('aaa voice autocorralation');xlabel('t');ylabel('autocorralation');
+
+first_peak_location=length(yz)+1;%The total length is always twice, so the highest point is added to this length by one
+min_period_in_sample=24;%According to Nyquist,generally 44.1Khz(22.05Khz voice frequency) is enough to restore the voice of everyone in the world
+%Actually 25 or more is enough for this one mine,too high or too low is not right, there is a rough range online as a reference
+half_min=min_period_in_sample/2;
+seq=c;       %c is the array after autocorralation
+seq(first_peak_location-half_min:first_peak_location+half_min)=min(seq);%Minimum index
+[max_val,second_peak_loc]=max(seq);     %The address of the maximum value in this array
+period_in_sample=abs(second_peak_loc-first_peak_location);%to find the sample period
+period=period_in_sample*T;
+fundemental_frequency=1/period;
+str=['the value of pitch=' num2str(fundemental_frequency)];
+disp(str);
+
+[y1,fs1]=audioread('E:\test\speech2.wav'); %Read the data from the file, and return the sample data y and the sampling rate Fs of the data
+info=audioinfo('E:\test\speech2.wav'); %Get the format, number of bits, frequency, etc. of the sound, in the structure
+T1=1/fs1;%sampling time
+t1=(0:length(y1)-1)*T1;%time
+f1=(0:length(y1)-1)*fs1/length(y1);
+yz1=y1(:,1);%Single channel left channel
+subplot(3,2,2);
+n1=length(yz1);%Number of points to transform
+plot(t1,yz1);title('sss Original signal time domain');xlabel('time');ylabel('amplitude');
+y11=fft(yz1,n1); %Fourier transform of n points to frequency domain
+F=fs1/length(yz1);
+subplot(3,2,4);plot(f1,abs(y11));title('spectrogram');xlabel('F(Hz)');ylabel('H(jw)');
+
+figure(2);
+%add some noise
+tt =(1:n);
+noise=0.02*cos(8000*2*pi/fs*tt');%noise:8Khz cos signal
+s=yz+noise; %Noise with added noise
+s_fft=fft(s,n)*T;
+subplot(3,2,1);plot(t,s);title('sinwave with noise');xlabel('time');ylabel('amplitude');
+%design a IIR low pass filter
+rp = 1;
+rs=60;
+Ft=fs;
+Fp=2000;
+Fs=4000;                                        
+wp=2*pi*Fp/Ft;
+ws=2*pi*Fs/Ft ;   %Find the boundary frequency
+[N,wn]=buttord(wp,ws,rp,rs,'s');    %calculate filter order and cutoff frequency
+[b,a]=butter(N,wn,'s');             %The parameter of the S-domain frequency response is: the transfer function of the filter
+[bz,az]=bilinear(b,a,0.5);          %Using Bilinear Transformation to Realize Frequency Response S-domain to Z-domain Transformation
+[h,w]=freqz(bz,az);                 %Two vectors of frequency response and angular frequency
+subplot(3,2,2);plot(w*fs/(2*pi),abs(h));title('Frequency response curve of low-pass filter');xlabel('amplitude');ylabel('frequency response');
+%Filter
+z=filter(bz,az,s);%Filter the noise after adding noise
+subplot(3,2,3);plot(t,z);title('waveform after low-pass filtering');xlabel('time');ylabel('amplitude');
+*/
 
 
 
